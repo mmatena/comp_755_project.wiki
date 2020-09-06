@@ -25,3 +25,8 @@ One of the initial contributions of this project will be adapting the nearest ne
 Their baseline is training a transformer LM to predict the next token in a sentence given the previous tokens (also known as the context). Their evaluation metric is perplexity, which is a measure of the probability assigned by the model to sentences in a validation corpus.
 
 Their innovation is extracting a representation of the context in an LM and then find the nearest neighbors in context space of that input from a large corpus. They then make a prediction based on a combination of the LM's original prediction and the words that follow each of the nearest neighbors.
+
+### [REALM: Retrieval-Augmented Language Model Pre-Training](https://arxiv.org/pdf/2002.08909.pdf)
+This is another paper that finds a way to use a large corpus of documents to improve the performance of a transformer. Here I think they focus on open-domain question answering instead of language modelling. This is a bit more involved that the nearest neighbor language models, so I'd like to try it after we get those working.
+
+The authors train a separate retrieval network that takes an input and returns relevant documents. The retrieval mechanism is based on nearest neighbors for efficiency purposes. They then have an encoder network that attends over the original input and retrieved documents. Their pretraining task is very similar to BERT. They also train the retrieval network to retrieve more useful documents.
